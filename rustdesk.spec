@@ -95,6 +95,7 @@ official build %upver from github.com/rustdesk/rustdesk (Flutter UI)
 repacked for ALT Linux. The rustdesk service accepts incoming connections.
 
 %install
+mkdir -p %buildroot
 cd %buildroot
 rpm2cpio %SOURCE0 | cpio -idm --quiet
 rm -rf usr/lib/.build-id
