@@ -37,20 +37,20 @@ https://github.com/rustdesk/rustdesk/releases, перепакованная по
 ## Сборка и выкладка
 
 ```bash
-~/claude-desktop/git/RPM/build-gear.sh rustdesk
+~/aflinux/git/RPM/build-gear.sh rustdesk
 ```
 
 Собирает закоммиченное состояние в hasher `~/hasher_p11`, кладёт rpm в
-`~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в
-`~/claude-desktop/repo/srpm`, пересобирает индексы, пушит на GitHub.
+`~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в
+`~/aflinux/repo/srpm`, пересобирает индексы, пушит на GitHub.
 Вручную:
 
 ```bash
-cd ~/claude-desktop/git/RPM/rustdesk
+cd ~/aflinux/git/RPM/rustdesk
 gear --hasher -- hsh --apt-config=$HOME/apt/apt.conf.p11.x86_64 --no-sisyphus-check ~/hasher_p11
-cp ~/hasher_p11/repo/x86_64/RPMS.hasher/rustdesk-1*.rpm ~/claude-desktop/repo/x86_64/RPMS.aflinux/
-cp ~/hasher_p11/repo/SRPMS.hasher/rustdesk-*.src.rpm ~/claude-desktop/repo/srpm/
-genbasedir --bloat --topdir=$HOME/claude-desktop/repo x86_64 aflinux
+cp ~/hasher_p11/repo/x86_64/RPMS.hasher/rustdesk-1*.rpm ~/aflinux/repo/x86_64/RPMS.aflinux/
+cp ~/hasher_p11/repo/SRPMS.hasher/rustdesk-*.src.rpm ~/aflinux/repo/srpm/
+genbasedir --bloat --topdir=$HOME/aflinux/repo x86_64 aflinux
 ```
 
 Установка (от root): `apt-get update && apt-get install rustdesk`.
@@ -60,7 +60,7 @@ genbasedir --bloat --topdir=$HOME/claude-desktop/repo x86_64 aflinux
 ### A. Скриптом
 
 ```bash
-cd ~/claude-desktop/git/RPM/rustdesk
+cd ~/aflinux/git/RPM/rustdesk
 ./update-sources.sh        # сверить сайт, Sisyphus и spec; скачать новый rpm
 ./update-sources.sh -c     # то же + коммит, тег, сборка и выкладка
 ```
@@ -83,7 +83,7 @@ up to date`. Иначе скачивает `rustdesk-<версия>-0.x86_64.rpm
    `add_changelog -e "- Official RustDesk <версия> rpm repacked." rustdesk.spec`.
 3. `./update-sources.sh -r` (Requires).
 4. `git add -A && gear-commit && gear-create-tag`
-5. `~/claude-desktop/git/RPM/build-gear.sh rustdesk`
+5. `~/aflinux/git/RPM/build-gear.sh rustdesk`
 
 ### B. Переход на сборку ALT
 
@@ -110,4 +110,4 @@ GTK, GStreamer, PulseAudio, X11/Wayland, libva (подгружается при
 упаковка; официальный rpm не выкладывается, клон скачивает его через
 `fetch-sources.sh`), remote `github`. Пуш идёт сам в конце каждой
 `build-gear.sh rustdesk`; после коммита без сборки:
-`~/claude-desktop/git/RPM/push-github.sh rustdesk`.
+`~/aflinux/git/RPM/push-github.sh rustdesk`.
