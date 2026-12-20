@@ -1,4 +1,4 @@
-# Правила gear для rustdesk (AfLinux).
+# Правила gear для rustdesk (AltLinux).
 # Официальный rpm RustDesk с github.com/rustdesk/rustdesk/releases лежит в
 # files/ как есть и идёт в src.rpm без изменений (Source0); перепаковка под
 # ALT делается в install-секции spec.

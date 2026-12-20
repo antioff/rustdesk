@@ -1,5 +1,5 @@
 # rustdesk.spec - RustDesk remote desktop client, official build repacked
-# for ALT Linux p11 (AfLinux).
+# for ALT Linux p11 (AltLinux).
 #
 # NOTE (ASCII header): rpmbuild in ALT checks the beginning of a spec file
 # and refuses it ("does not appear to be a specfile") when it contains

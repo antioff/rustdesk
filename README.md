@@ -1,4 +1,4 @@
-# rustdesk: клиент удалённого доступа RustDesk для ALT Linux p11 (AfLinux)
+# rustdesk: клиент удалённого доступа RustDesk для ALT Linux p11 (AltLinux)
 
 Официальная сборка RustDesk (интерфейс Flutter) с
 https://github.com/rustdesk/rustdesk/releases, перепакованная под ALT.
